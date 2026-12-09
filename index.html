@@ -79,9 +79,15 @@
                 <img src="https://raw.githubusercontent.com/arisontosawat6-gif/hsis/44aed9274f56859e92022fd69c97e75c1fb79100/logo.jpeg" alt="HSIS Logo" class="h-14 w-auto rounded-xl shadow border border-slate-700 object-cover">
                 <div>
                     <h1 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-sky-300">HSIS Smart Dashboard</h1>
-                    <div class="flex items-center gap-2 mt-1">
-                        <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-yellow-500 animate-pulse"></span>
-                        <p id="connection-status" class="text-xs text-slate-400">กำลังเชื่อมต่อ MQTT...</p>
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+                        <div class="flex items-center gap-1.5">
+                            <span id="status-dot" class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+                            <p id="connection-status" class="text-xs text-slate-400">กำลังเชื่อมต่อ MQTT...</p>
+                        </div>
+                        <span id="device-online-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-300">
+                            <span id="device-online-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="device-online-text">รอสัญญาณบอร์ด...</span>
+                        </span>
                     </div>
                     <div class="flex items-center gap-2 mt-2">
                         <span id="device-mac-label" class="inline-flex items-center gap-1.5 bg-slate-950 border border-indigo-500/30 text-sky-300 px-2.5 py-1 rounded-lg text-xs font-mono">MAC: -</span>
@@ -196,6 +202,9 @@
         
         let currentMac = "";
         let currentUser = "";
+        let deviceOnlineState = "waiting"; // "online" | "offline" | "waiting"
+        let deviceRssi = null;
+        let subscribedPresenceTopic = "";
         let client = null;
         let isPumpOn = false;
         let currentLang = 'th';
@@ -209,7 +218,8 @@
                 scheduleListTitle: "รายการตั้งเวลาของฉัน", thSDay: "วัน (Day)", thSTime: "เวลา (Time)", thSAction: "จัดการ", btnDelete: "ลบ",
                 logsTitle: "ประวัติการทำงานย้อนหลัง", thTime: "เวลา", thMac: "MAC Address", thAction: "คำสั่ง (Action)", thStatus: "สถานะ",
                 errEmpty: "กรุณากรอก Username และ Password", errNotFound: "ไม่พบ Username นี้ในระบบ", errWrongPass: "รหัสผ่านไม่ถูกต้อง",
-                mqttConn: "เชื่อมต่อ MQTT สำเร็จ", mqttFail: "MQTT ล้มเหลว: ", mqttLost: "ขาดการเชื่อมต่อ MQTT"
+                mqttConn: "เชื่อมต่อ MQTT สำเร็จ", mqttFail: "MQTT ล้มเหลว: ", mqttLost: "ขาดการเชื่อมต่อ MQTT",
+                devOnline: "บอร์ดออนไลน์", devOffline: "บอร์ดออฟไลน์", devWaiting: "รอสัญญาณบอร์ด..."
             },
             en: {
                 langBtn: "TH", loginTitle: "HSIS System Login", loginSub: "Enter Username and Password to login",
@@ -219,7 +229,8 @@
                 scheduleListTitle: "My Schedules", thSDay: "Day", thSTime: "Time", thSAction: "Action", btnDelete: "Delete",
                 logsTitle: "Motor Logs History", thTime: "Time", thMac: "MAC Address", thAction: "Action", thStatus: "Status",
                 errEmpty: "Please enter Username and Password", errNotFound: "Username not found", errWrongPass: "Incorrect password",
-                mqttConn: "MQTT Connected", mqttFail: "MQTT Failed: ", mqttLost: "MQTT Connection Lost"
+                mqttConn: "MQTT Connected", mqttFail: "MQTT Failed: ", mqttLost: "MQTT Connection Lost",
+                devOnline: "Device Online", devOffline: "Device Offline", devWaiting: "Waiting for device..."
             }
         };
 
@@ -268,13 +279,55 @@
             document.getElementById("t-th-mac").innerText = t.thMac;
             document.getElementById("t-th-action").innerText = t.thAction;
             document.getElementById("t-th-status").innerText = t.thStatus;
+            updateDeviceOnlineUI(deviceOnlineState, deviceRssi);
+        }
+
+        function updateDeviceOnlineUI(state, rssi = null) {
+            deviceOnlineState = state;
+            if (rssi !== null && rssi !== undefined) deviceRssi = rssi;
+            const t = translations[currentLang];
+            const badge = document.getElementById("device-online-badge");
+            const dot = document.getElementById("device-online-dot");
+            const text = document.getElementById("device-online-text");
+            if (!badge || !dot || !text) return;
+
+            if (state === "online") {
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] animate-pulse";
+                const rssiText = deviceRssi !== null ? ` (${deviceRssi} dBm)` : "";
+                text.innerText = t.devOnline + rssiText;
+            } else if (state === "offline") {
+                deviceRssi = null;
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 border border-rose-500/40 text-rose-300";
+                dot.className = "w-2 h-2 rounded-full bg-rose-500";
+                text.innerText = t.devOffline;
+            } else {
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-300";
+                dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+                text.innerText = t.devWaiting;
+            }
+        }
+
+        function subscribePresenceForMac(mac) {
+            if (!client || !client.isConnected() || !mac) return;
+            const topic = "hsis/presence/" + mac;
+            if (subscribedPresenceTopic && subscribedPresenceTopic !== topic) {
+                try { client.unsubscribe(subscribedPresenceTopic); } catch (e) {}
+            }
+            subscribedPresenceTopic = topic;
+            client.subscribe(topic);
         }
 
         function setActiveMac(mac) {
             if (!mac) return;
+            const changed = mac !== currentMac;
             currentMac = mac;
             localStorage.setItem("hsis_logged_mac", currentMac);
             document.getElementById("device-mac-label").innerText = "MAC: " + currentMac;
+            if (changed) {
+                updateDeviceOnlineUI("waiting");
+                subscribePresenceForMac(currentMac);
+            }
         }
 
         function copyMac() {
@@ -415,6 +468,7 @@
                     document.getElementById("status-dot").className = "w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.8)]";
                     client.subscribe("hsis/status");
                     client.subscribe("hsis/register");
+                    subscribePresenceForMac(currentMac);
                 },
                 onFailure: (res) => {
                     document.getElementById("connection-status").innerText = t.mqttFail + res.errorMessage;
@@ -561,9 +615,26 @@
         }
 
         function onMessageArrived(message) {
-            if (message.destinationName === "hsis/register") {
+            const topic = message.destinationName;
+            const payload = message.payloadString;
+
+            if (topic === "hsis/presence/" + currentMac) {
                 try {
-                    const reg = JSON.parse(message.payloadString);
+                    const data = JSON.parse(payload);
+                    if (data.status === "online") {
+                        updateDeviceOnlineUI("online", data.rssi ?? null);
+                    } else {
+                        updateDeviceOnlineUI("offline");
+                    }
+                } catch (e) {
+                    updateDeviceOnlineUI(payload.trim().toLowerCase() === "online" ? "online" : "offline");
+                }
+                return;
+            }
+
+            if (topic === "hsis/register") {
+                try {
+                    const reg = JSON.parse(payload);
                     if (reg.mac_address && (!currentUser || reg.username === currentUser)) {
                         if (reg.mac_address !== currentMac) {
                             setActiveMac(reg.mac_address);
@@ -577,6 +648,11 @@
                 }
                 return;
             }
+
+            if (topic === "hsis/status" && currentMac && payload.includes(currentMac) && payload.includes("Online")) {
+                updateDeviceOnlineUI("online");
+            }
+
             fetchLogs();
         }
     </script>
