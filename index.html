@@ -21,11 +21,11 @@
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center justify-center p-6 relative selection:bg-indigo-500 selection:text-white">
+<body class="bg-slate-950 text-slate-100 min-h-[100dvh] flex flex-col items-center px-3.5 py-4 sm:p-6 relative selection:bg-indigo-500 selection:text-white overflow-x-hidden">
 
     <!-- หน้า Loading Screen -->
     <div id="loading-screen" class="fixed inset-0 z-[100] bg-slate-950 flex flex-col items-center justify-center transition-opacity duration-700">
-        <img src="https://raw.githubusercontent.com/arisontosawat6-gif/hsis/44aed9274f56859e92022fd69c97e75c1fb79100/logo.jpeg" alt="HSIS Logo" class="h-24 w-auto rounded-2xl shadow-[0_0_30px_rgba(99,102,241,0.2)] border border-slate-800 object-cover mb-8 animate-pulse">
+        <img src="https://raw.githubusercontent.com/arisontosawat6-gif/hsis/44aed9274f56859e92022fd69c97e75c1fb79100/logo.jpeg" alt="HSIS Logo" class="h-20 sm:h-24 w-auto rounded-2xl shadow-[0_0_30px_rgba(99,102,241,0.2)] border border-slate-800 object-cover mb-6 animate-pulse">
         <div class="flex items-center gap-3">
             <svg class="animate-spin h-5 w-5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -35,98 +35,106 @@
         </div>
     </div>
 
-    <!-- ปุ่มเปลี่ยนภาษา มุมขวาบน -->
-    <div class="absolute top-6 right-6 z-40">
-        <button onclick="toggleLanguage()" class="bg-slate-900/80 backdrop-blur-sm hover:bg-slate-800 border border-slate-800 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shadow-lg">
-            <span>🌐</span> <span id="lang-label">ENG</span>
-        </button>
-    </div>
-
     <!-- 1. ส่วนหน้า Login -->
-    <div id="login-container" class="max-w-md w-full bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl shadow-[0_24px_60px_rgba(0,0,0,0.55)] p-8 hidden fade-in relative overflow-hidden">
+    <div id="login-container" class="my-auto max-w-md w-full bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl shadow-[0_24px_60px_rgba(0,0,0,0.55)] p-6 sm:p-8 hidden fade-in relative overflow-hidden">
         <div class="absolute -top-16 -right-16 w-44 h-44 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-16 -left-16 w-44 h-44 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative z-10">
-            <div class="flex justify-center mb-5">
-                <img src="https://raw.githubusercontent.com/arisontosawat6-gif/hsis/44aed9274f56859e92022fd69c97e75c1fb79100/logo.jpeg" alt="HSIS Logo" class="h-24 w-auto rounded-2xl shadow-lg border border-slate-700/80 object-cover">
+            <div class="flex justify-end mb-2">
+                <button onclick="toggleLanguage()" class="bg-slate-950/80 hover:bg-slate-800 border border-slate-800 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+                    <span>🌐</span> <span class="lang-label">ENG</span>
+                </button>
+            </div>
+            <div class="flex justify-center mb-4">
+                <img src="https://raw.githubusercontent.com/arisontosawat6-gif/hsis/44aed9274f56859e92022fd69c97e75c1fb79100/logo.jpeg" alt="HSIS Logo" class="h-20 sm:h-24 w-auto rounded-2xl shadow-lg border border-slate-700/80 object-cover">
             </div>
             
-            <h1 id="t-login-title" class="text-2xl font-bold text-center mb-1.5 text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-amber-300">HSIS System Login</h1>
+            <h1 id="t-login-title" class="text-xl sm:text-2xl font-bold text-center mb-1.5 text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-amber-300">HSIS System Login</h1>
             <p id="t-login-sub" class="text-center text-xs text-slate-400 mb-6">กรอก Username และ Password เพื่อเข้าสู่ระบบ (ดึง MAC อัตโนมัติ)</p>
             
             <div class="space-y-4">
                 <div>
                     <label class="text-xs text-slate-400 font-medium">Username</label>
-                    <input type="text" id="login-user" onkeydown="if(event.key==='Enter') handleLogin()" placeholder="ชื่อผู้ใช้งาน" class="w-full bg-slate-950/90 border border-slate-800 rounded-2xl p-3 text-sm text-slate-100 mt-1 focus:outline-none focus:border-indigo-500 transition shadow-inner">
+                    <input type="text" id="login-user" onkeydown="if(event.key==='Enter') handleLogin()" placeholder="ชื่อผู้ใช้งาน" class="w-full bg-slate-950/90 border border-slate-800 rounded-2xl px-3.5 py-3 text-base sm:text-sm text-slate-100 mt-1 focus:outline-none focus:border-indigo-500 transition shadow-inner">
                 </div>
                 <div>
                     <label class="text-xs text-slate-400 font-medium">Password</label>
-                    <input type="password" id="login-pass" onkeydown="if(event.key==='Enter') handleLogin()" placeholder="รหัสผ่าน" class="w-full bg-slate-950/90 border border-slate-800 rounded-2xl p-3 text-sm text-slate-100 mt-1 focus:outline-none focus:border-indigo-500 transition shadow-inner">
+                    <input type="password" id="login-pass" onkeydown="if(event.key==='Enter') handleLogin()" placeholder="รหัสผ่าน" class="w-full bg-slate-950/90 border border-slate-800 rounded-2xl px-3.5 py-3 text-base sm:text-sm text-slate-100 mt-1 focus:outline-none focus:border-indigo-500 transition shadow-inner">
                 </div>
-                <button id="login-btn-element" onclick="handleLogin()" class="relative w-full bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 font-semibold py-3 px-4 rounded-2xl transition shadow-lg shadow-indigo-600/25 overflow-hidden">
+                <button id="login-btn-element" onclick="handleLogin()" class="relative w-full bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 active:scale-[0.99] font-semibold py-3.5 px-4 rounded-2xl transition shadow-lg shadow-indigo-600/25 overflow-hidden text-sm">
                     <span id="t-login-btn">เข้าสู่ระบบ</span>
                 </button>
-                <p id="login-error" class="text-center text-xs text-rose-400 mt-2 font-medium h-4"></p>
+                <p id="login-error" class="text-center text-xs text-rose-400 mt-2 font-medium min-h-[1rem]"></p>
             </div>
         </div>
     </div>
 
     <!-- 2. ส่วนหน้า Dashboard -->
-    <div id="dashboard-container" class="max-w-2xl w-full space-y-6 hidden fade-in pb-10">
+    <div id="dashboard-container" class="max-w-2xl w-full space-y-4 sm:space-y-5 hidden fade-in pb-10">
         <!-- Header -->
-        <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-3xl shadow-2xl p-6 flex flex-wrap gap-4 justify-between items-center sticky top-6 z-30">
-            <div class="flex items-center gap-4">
-                <img src="https://raw.githubusercontent.com/arisontosawat6-gif/hsis/44aed9274f56859e92022fd69c97e75c1fb79100/logo.jpeg" alt="HSIS Logo" class="h-14 w-auto rounded-xl shadow border border-slate-700 object-cover">
-                <div>
-                    <h1 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-sky-300">HSIS Smart Dashboard</h1>
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
-                        <div class="flex items-center gap-1.5">
-                            <span id="status-dot" class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
-                            <p id="connection-status" class="text-xs text-slate-400">กำลังเชื่อมต่อ MQTT...</p>
+        <div class="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-5 sticky top-3 sm:top-5 z-30 space-y-3.5">
+            <!-- แถวบน: โลโก้ + ชื่อระบบ + ปุ่มภาษา/ออกจากระบบ -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                    <img src="https://raw.githubusercontent.com/arisontosawat6-gif/hsis/44aed9274f56859e92022fd69c97e75c1fb79100/logo.jpeg" alt="HSIS Logo" class="h-11 w-11 sm:h-12 sm:w-12 shrink-0 rounded-xl shadow border border-slate-700 object-cover">
+                    <div class="min-w-0">
+                        <h1 class="text-base sm:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-sky-300 truncate">HSIS Smart Dashboard</h1>
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <span id="status-dot" class="w-2 h-2 shrink-0 rounded-full bg-yellow-500 animate-pulse"></span>
+                            <p id="connection-status" class="text-[11px] sm:text-xs text-slate-400 truncate">กำลังเชื่อมต่อ MQTT...</p>
                         </div>
-                        <span id="device-online-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-300">
-                            <span id="device-online-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                            <span id="device-online-text">รอสัญญาณบอร์ด...</span>
-                        </span>
-                    </div>
-                    <div class="flex items-center gap-2 mt-2">
-                        <span id="device-mac-label" class="inline-flex items-center gap-1.5 bg-slate-950 border border-indigo-500/30 text-sky-300 px-2.5 py-1 rounded-lg text-xs font-mono">MAC: -</span>
-                        <button onclick="copyMac()" title="คัดลอก MAC" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-lg text-[11px] transition">📋</button>
-                        <button onclick="syncLatestMac(true)" title="รีเฟรช MAC จากบอร์ด" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-lg text-[11px] transition">🔄</button>
                     </div>
                 </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="toggleLanguage()" class="bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 px-2.5 py-2 rounded-xl text-[11px] font-semibold flex items-center gap-1 transition">
+                        <span>🌐</span> <span class="lang-label">ENG</span>
+                    </button>
+                    <button id="t-logout-btn" onclick="handleLogout()" class="bg-slate-950 hover:bg-rose-600/20 hover:text-rose-400 hover:border-rose-500/50 border border-slate-800 text-slate-300 text-[11px] sm:text-xs font-semibold py-2 px-3 rounded-xl transition">ออกจากระบบ</button>
+                </div>
             </div>
-            <button id="t-logout-btn" onclick="handleLogout()" class="bg-slate-950 hover:bg-rose-600/20 hover:text-rose-400 hover:border-rose-500/50 border border-slate-800 text-slate-300 text-xs font-semibold py-2 px-4 rounded-2xl transition shadow-sm">ออกจากระบบ</button>
+
+            <!-- แถวล่าง: สถานะบอร์ดเรียลไทม์ + MAC Address -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-3 border-t border-slate-800/80">
+                <span id="device-online-badge" class="inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-300">
+                    <span id="device-online-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="device-online-text">รอสัญญาณบอร์ด...</span>
+                </span>
+                <div class="flex items-center gap-1.5 w-full sm:w-auto">
+                    <span id="device-mac-label" class="flex-1 sm:flex-none text-center bg-slate-950 border border-indigo-500/30 text-sky-300 px-3 py-1.5 rounded-xl text-xs font-mono truncate">MAC: -</span>
+                    <button onclick="copyMac()" title="คัดลอก MAC" class="bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 px-2.5 py-1.5 rounded-xl text-xs transition shrink-0">📋</button>
+                    <button onclick="syncLatestMac(true)" title="รีเฟรช MAC จากบอร์ด" class="bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 px-2.5 py-1.5 rounded-xl text-xs transition shrink-0">🔄</button>
+                </div>
+            </div>
         </div>
 
         <!-- Control Panel -->
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-6 relative overflow-hidden">
-            <div class="absolute -right-10 -top-10 w-40 h-40 bg-indigo-500/5 rounded-full blur-3xl"></div>
-            <h2 id="t-control-title" class="text-lg font-semibold text-slate-200 mb-4 relative z-10">แผงควบคุมอุปกรณ์</h2>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-40 h-40 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <h2 id="t-control-title" class="text-base sm:text-lg font-semibold text-slate-200 mb-3.5 relative z-10">แผงควบคุมอุปกรณ์</h2>
             
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 relative z-10">
-                <button id="pump-toggle-btn" onclick="togglePump()" class="bg-emerald-600/10 hover:bg-emerald-600/20 border border-emerald-500/20 text-emerald-400 font-semibold py-2.5 px-4 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 relative z-10">
+                <button id="pump-toggle-btn" onclick="togglePump()" class="bg-emerald-600/15 hover:bg-emerald-600/25 active:scale-[0.98] border border-emerald-500/30 text-emerald-400 font-semibold py-3.5 px-3 rounded-2xl text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-2">
                     <span>💧</span> <span id="t-pump-text">เปิดน้ำ</span>
                 </button>
                 
-                <button id="t-btn-sweep" onclick="sendCommand('RUN_MOTOR', 'เริ่มปัด')" class="bg-indigo-600/10 hover:bg-indigo-600/20 border border-indigo-500/20 text-indigo-400 font-semibold py-2.5 px-4 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2">
+                <button id="t-btn-sweep" onclick="sendCommand('RUN_MOTOR', 'เริ่มปัด')" class="bg-indigo-600/15 hover:bg-indigo-600/25 active:scale-[0.98] border border-indigo-500/30 text-indigo-400 font-semibold py-3.5 px-3 rounded-2xl text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-2">
                     <span>🧹</span> <span>เริ่มปัด</span>
                 </button>
                 
-                <button id="t-btn-auto" onclick="sendCommand('AUTO_SEQUENCE', 'เริ่มทำงานอัตโนมัติ')" class="bg-amber-600/10 hover:bg-amber-600/20 border border-amber-500/20 text-amber-400 font-semibold py-2.5 px-4 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2">
+                <button id="t-btn-auto" onclick="sendCommand('AUTO_SEQUENCE', 'เริ่มทำงานอัตโนมัติ')" class="col-span-2 sm:col-span-1 bg-amber-600/15 hover:bg-amber-600/25 active:scale-[0.98] border border-amber-500/30 text-amber-400 font-semibold py-3.5 px-3 rounded-2xl text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-2">
                     <span>⚡</span> <span>เริ่มทำงานอัตโนมัติ</span>
                 </button>
             </div>
         </div>
 
         <!-- Schedule Panel -->
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-6">
-            <h2 id="t-schedule-title" class="text-lg font-semibold text-slate-200 mb-4">ตั้งเวลาทำงานอัตโนมัติ (Schedules)</h2>
-            <div class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6">
+            <h2 id="t-schedule-title" class="text-base sm:text-lg font-semibold text-slate-200 mb-3.5">ตั้งเวลาทำงานอัตโนมัติ (Schedules)</h2>
+            <div class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label id="t-label-days" class="text-xs text-slate-400 font-medium">เลือกวัน (Days)</label>
-                        <select id="schedule-days" class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-3 text-sm text-slate-100 mt-1 focus:outline-none focus:border-indigo-500 transition shadow-inner">
+                        <select id="schedule-days" class="w-full min-h-[46px] bg-slate-950 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-base sm:text-sm text-slate-100 mt-1 focus:outline-none focus:border-indigo-500 transition shadow-inner">
                             <option value="Everyday">ทุกวัน (Everyday)</option>
                             <option value="Monday">วันจันทร์ (Monday)</option>
                             <option value="Tuesday">วันอังคาร (Tuesday)</option>
@@ -141,13 +149,13 @@
                     </div>
                     <div>
                         <label id="t-label-time" class="text-xs text-slate-400 font-medium">เวลา (Time)</label>
-                        <input type="time" id="schedule-time" class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-3 text-sm text-slate-100 mt-1 focus:outline-none focus:border-indigo-500 transition shadow-inner" style="color-scheme: dark;">
+                        <input type="time" id="schedule-time" class="w-full min-h-[46px] bg-slate-950 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-base sm:text-sm text-slate-100 mt-1 focus:outline-none focus:border-indigo-500 transition shadow-inner" style="color-scheme: dark;">
                     </div>
                 </div>
-                <button id="t-save-schedule" onclick="saveSchedule()" class="w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold py-3 px-4 rounded-2xl transition shadow-lg text-xs">บันทึกตารางเวลา</button>
+                <button id="t-save-schedule" onclick="saveSchedule()" class="w-full bg-slate-800 hover:bg-slate-700 active:scale-[0.99] border border-slate-700 text-slate-200 font-semibold py-3.5 px-4 rounded-2xl transition shadow-lg text-xs sm:text-sm">บันทึกตารางเวลา</button>
             </div>
 
-            <hr class="border-slate-800/80 my-6">
+            <hr class="border-slate-800/80 my-5">
             <h3 id="t-schedule-list-title" class="text-sm font-semibold text-slate-300 mb-3">รายการตั้งเวลาของฉัน</h3>
             <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/50">
                 <table class="w-full text-left text-xs text-slate-300">
@@ -166,16 +174,16 @@
         </div>
 
         <!-- History Logs Table -->
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-6">
-            <h2 id="t-logs-title" class="text-lg font-semibold text-slate-200 mb-4">ประวัติการทำงานย้อนหลัง</h2>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6">
+            <h2 id="t-logs-title" class="text-base sm:text-lg font-semibold text-slate-200 mb-3.5">ประวัติการทำงานย้อนหลัง</h2>
             <div class="overflow-x-auto max-h-64 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-950/50 relative">
                 <table class="w-full text-left text-xs text-slate-300">
-                    <thead class="bg-slate-950/90 backdrop-blur-sm text-slate-400 uppercase tracking-wider sticky top-0 text-[10px] z-10">
+                    <thead class="bg-slate-950/95 backdrop-blur-sm text-slate-400 uppercase tracking-wider sticky top-0 text-[10px] z-10">
                         <tr>
-                            <th id="t-th-time" class="p-3.5 font-medium">เวลา</th>
-                            <th id="t-th-mac" class="p-3.5 font-medium">MAC Address</th>
-                            <th id="t-th-action" class="p-3.5 font-medium">คำสั่ง (Action)</th>
-                            <th id="t-th-status" class="p-3.5 font-medium">สถานะ</th>
+                            <th id="t-th-time" class="p-3 font-medium">เวลา</th>
+                            <th id="t-th-mac" class="hidden sm:table-cell p-3 font-medium">MAC Address</th>
+                            <th id="t-th-action" class="p-3 font-medium">คำสั่ง (Action)</th>
+                            <th id="t-th-status" class="p-3 text-right sm:text-left font-medium">สถานะ</th>
                         </tr>
                     </thead>
                     <tbody id="log-table-body" class="divide-y divide-slate-800/60">
@@ -187,8 +195,8 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 bg-slate-800 border border-slate-700 text-slate-100 px-5 py-3.5 rounded-2xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3 z-50 text-xs font-medium">
-        <span id="toast-icon" class="text-lg">✨</span> <span id="toast-msg">แจ้งเตือนระบบ</span>
+    <div id="toast" class="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm bg-slate-800/95 backdrop-blur-md border border-slate-700 text-slate-100 px-4 py-3 rounded-2xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 flex items-center justify-center sm:justify-start gap-2.5 z-50 text-xs font-medium pointer-events-none">
+        <span id="toast-icon" class="text-base">✨</span> <span id="toast-msg">แจ้งเตือนระบบ</span>
     </div>
 
     <script>
@@ -238,8 +246,8 @@
             const toast = document.getElementById("toast");
             document.getElementById("toast-msg").innerText = msg;
             document.getElementById("toast-icon").innerText = icon;
-            toast.classList.remove("translate-y-20", "opacity-0");
-            setTimeout(() => { toast.classList.add("translate-y-20", "opacity-0"); }, 3000);
+            toast.classList.remove("translate-y-24", "opacity-0");
+            setTimeout(() => { toast.classList.add("translate-y-24", "opacity-0"); }, 3000);
         }
 
         function toggleLanguage() {
@@ -250,7 +258,7 @@
 
         function updateTexts() {
             const t = translations[currentLang];
-            document.getElementById("lang-label").innerText = t.langBtn;
+            document.querySelectorAll(".lang-label").forEach(el => el.innerText = t.langBtn);
             document.getElementById("t-login-title").innerText = t.loginTitle;
             document.getElementById("t-login-sub").innerText = t.loginSub;
             document.getElementById("login-user").placeholder = t.userPlaceholder;
@@ -292,17 +300,17 @@
             if (!badge || !dot || !text) return;
 
             if (state === "online") {
-                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
+                badge.className = "inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
                 dot.className = "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] animate-pulse";
                 const rssiText = deviceRssi !== null ? ` (${deviceRssi} dBm)` : "";
                 text.innerText = t.devOnline + rssiText;
             } else if (state === "offline") {
                 deviceRssi = null;
-                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 border border-rose-500/40 text-rose-300";
+                badge.className = "inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/15 border border-rose-500/40 text-rose-300";
                 dot.className = "w-2 h-2 rounded-full bg-rose-500";
                 text.innerText = t.devOffline;
             } else {
-                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-300";
+                badge.className = "inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-300";
                 dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
                 text.innerText = t.devWaiting;
             }
@@ -494,12 +502,12 @@
                 sendCommand("PUMP_ON", "เปิดน้ำ");
                 isPumpOn = true;
                 pumpTextSpan.innerText = t.pumpOff;
-                btn.className = "bg-rose-600/10 hover:bg-rose-600/20 border border-rose-500/20 text-rose-400 font-semibold py-2.5 px-4 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2";
+                btn.className = "bg-rose-600/15 hover:bg-rose-600/25 active:scale-[0.98] border border-rose-500/30 text-rose-400 font-semibold py-3.5 px-3 rounded-2xl text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-2";
             } else {
                 sendCommand("PUMP_OFF", "ปิดน้ำ");
                 isPumpOn = false;
                 pumpTextSpan.innerText = t.pumpOn;
-                btn.className = "bg-emerald-600/10 hover:bg-emerald-600/20 border border-emerald-500/20 text-emerald-400 font-semibold py-2.5 px-4 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2";
+                btn.className = "bg-emerald-600/15 hover:bg-emerald-600/25 active:scale-[0.98] border border-emerald-500/30 text-emerald-400 font-semibold py-3.5 px-3 rounded-2xl text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-2";
             }
         }
 
@@ -604,10 +612,10 @@
                 data.forEach(log => {
                     tbody.innerHTML += `
                         <tr class="hover:bg-slate-800/60 transition duration-200">
-                            <td class="p-3.5 text-[11px] text-slate-400">${new Date(log.created_at).toLocaleTimeString()}</td>
-                            <td class="p-3.5 font-mono text-[11px] text-slate-500">${log.mac_address}</td>
-                            <td class="p-3.5 text-[11px] text-indigo-300 font-medium">${log.action}</td>
-                            <td class="p-3.5 text-[11px] text-emerald-400 font-medium">${log.status_message}</td>
+                            <td class="p-3 text-[11px] text-slate-400 whitespace-nowrap">${new Date(log.created_at).toLocaleTimeString()}</td>
+                            <td class="hidden sm:table-cell p-3 font-mono text-[11px] text-slate-500">${log.mac_address}</td>
+                            <td class="p-3 text-[11px] text-indigo-300 font-medium">${log.action}</td>
+                            <td class="p-3 text-right sm:text-left text-[11px] text-emerald-400 font-medium whitespace-nowrap">${log.status_message}</td>
                         </tr>
                     `;
                 });
