@@ -43,43 +43,51 @@
     </div>
 
     <!-- 1. ส่วนหน้า Login -->
-    <div id="login-container" class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-8 hidden fade-in">
-        <div class="flex justify-center mb-6">
-            <img src="https://raw.githubusercontent.com/arisontosawat6-gif/hsis/44aed9274f56859e92022fd69c97e75c1fb79100/logo.jpeg" alt="HSIS Logo" class="h-24 w-auto rounded-2xl shadow-lg border border-slate-800 object-cover">
-        </div>
-        
-        <h1 id="t-login-title" class="text-2xl font-bold text-center mb-2 text-indigo-400">HSIS System Login</h1>
-        <p id="t-login-sub" class="text-center text-xs text-slate-400 mb-6">กรอก Username และ Password เพื่อเข้าสู่ระบบ</p>
-        
-        <div class="space-y-4">
-            <div>
-                <label class="text-xs text-slate-400 font-medium">Username</label>
-                <input type="text" id="login-user" placeholder="ชื่อผู้ใช้งาน" class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-3 text-sm text-slate-100 mt-1 focus:outline-none focus:border-indigo-500 transition shadow-inner">
+    <div id="login-container" class="max-w-md w-full bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl shadow-[0_24px_60px_rgba(0,0,0,0.55)] p-8 hidden fade-in relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-44 h-44 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-16 -left-16 w-44 h-44 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10">
+            <div class="flex justify-center mb-5">
+                <img src="https://raw.githubusercontent.com/arisontosawat6-gif/hsis/44aed9274f56859e92022fd69c97e75c1fb79100/logo.jpeg" alt="HSIS Logo" class="h-24 w-auto rounded-2xl shadow-lg border border-slate-700/80 object-cover">
             </div>
-            <div>
-                <label class="text-xs text-slate-400 font-medium">Password</label>
-                <input type="password" id="login-pass" placeholder="รหัสผ่าน" class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-3 text-sm text-slate-100 mt-1 focus:outline-none focus:border-indigo-500 transition shadow-inner">
+            
+            <h1 id="t-login-title" class="text-2xl font-bold text-center mb-1.5 text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-amber-300">HSIS System Login</h1>
+            <p id="t-login-sub" class="text-center text-xs text-slate-400 mb-6">กรอก Username และ Password เพื่อเข้าสู่ระบบ (ดึง MAC อัตโนมัติ)</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs text-slate-400 font-medium">Username</label>
+                    <input type="text" id="login-user" onkeydown="if(event.key==='Enter') handleLogin()" placeholder="ชื่อผู้ใช้งาน" class="w-full bg-slate-950/90 border border-slate-800 rounded-2xl p-3 text-sm text-slate-100 mt-1 focus:outline-none focus:border-indigo-500 transition shadow-inner">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-400 font-medium">Password</label>
+                    <input type="password" id="login-pass" onkeydown="if(event.key==='Enter') handleLogin()" placeholder="รหัสผ่าน" class="w-full bg-slate-950/90 border border-slate-800 rounded-2xl p-3 text-sm text-slate-100 mt-1 focus:outline-none focus:border-indigo-500 transition shadow-inner">
+                </div>
+                <button id="login-btn-element" onclick="handleLogin()" class="relative w-full bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 font-semibold py-3 px-4 rounded-2xl transition shadow-lg shadow-indigo-600/25 overflow-hidden">
+                    <span id="t-login-btn">เข้าสู่ระบบ</span>
+                </button>
+                <p id="login-error" class="text-center text-xs text-rose-400 mt-2 font-medium h-4"></p>
             </div>
-            <button id="login-btn-element" onclick="handleLogin()" class="relative w-full bg-indigo-600 hover:bg-indigo-500 font-semibold py-3 px-4 rounded-2xl transition shadow-lg shadow-indigo-600/20 overflow-hidden">
-                <span id="t-login-btn">เข้าสู่ระบบ</span>
-            </button>
-            <p id="login-error" class="text-center text-xs text-rose-400 mt-2 font-medium h-4"></p>
         </div>
     </div>
 
     <!-- 2. ส่วนหน้า Dashboard -->
     <div id="dashboard-container" class="max-w-2xl w-full space-y-6 hidden fade-in pb-10">
         <!-- Header -->
-        <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-3xl shadow-2xl p-6 flex justify-between items-center sticky top-6 z-30">
+        <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-3xl shadow-2xl p-6 flex flex-wrap gap-4 justify-between items-center sticky top-6 z-30">
             <div class="flex items-center gap-4">
                 <img src="https://raw.githubusercontent.com/arisontosawat6-gif/hsis/44aed9274f56859e92022fd69c97e75c1fb79100/logo.jpeg" alt="HSIS Logo" class="h-14 w-auto rounded-xl shadow border border-slate-700 object-cover">
                 <div>
-                    <h1 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-indigo-300">HSIS Smart Dashboard</h1>
+                    <h1 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-sky-300">HSIS Smart Dashboard</h1>
                     <div class="flex items-center gap-2 mt-1">
                         <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-yellow-500 animate-pulse"></span>
                         <p id="connection-status" class="text-xs text-slate-400">กำลังเชื่อมต่อ MQTT...</p>
                     </div>
-                    <p id="device-mac-label" class="text-xs text-slate-500 mt-1 font-mono">Device MAC: -</p>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span id="device-mac-label" class="inline-flex items-center gap-1.5 bg-slate-950 border border-indigo-500/30 text-sky-300 px-2.5 py-1 rounded-lg text-xs font-mono">MAC: -</span>
+                        <button onclick="copyMac()" title="คัดลอก MAC" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-lg text-[11px] transition">📋</button>
+                        <button onclick="syncLatestMac(true)" title="รีเฟรช MAC จากบอร์ด" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-lg text-[11px] transition">🔄</button>
+                    </div>
                 </div>
             </div>
             <button id="t-logout-btn" onclick="handleLogout()" class="bg-slate-950 hover:bg-rose-600/20 hover:text-rose-400 hover:border-rose-500/50 border border-slate-800 text-slate-300 text-xs font-semibold py-2 px-4 rounded-2xl transition shadow-sm">ออกจากระบบ</button>
@@ -187,6 +195,7 @@
         const clientId = "web_client_" + Math.random().toString(16).substring(2, 8);
         
         let currentMac = "";
+        let currentUser = "";
         let client = null;
         let isPumpOn = false;
         let currentLang = 'th';
@@ -261,19 +270,60 @@
             document.getElementById("t-th-status").innerText = t.thStatus;
         }
 
+        function setActiveMac(mac) {
+            if (!mac) return;
+            currentMac = mac;
+            localStorage.setItem("hsis_logged_mac", currentMac);
+            document.getElementById("device-mac-label").innerText = "MAC: " + currentMac;
+        }
+
+        function copyMac() {
+            if (!currentMac) return;
+            navigator.clipboard.writeText(currentMac).then(() => {
+                showToast(currentLang === 'th' ? "คัดลอก MAC Address แล้ว" : "MAC Address copied", "📋");
+            });
+        }
+
+        async function syncLatestMac(notify = false) {
+            if (!currentUser) return;
+            try {
+                const { data, error } = await _supabase
+                    .from('User')
+                    .select('mac_address')
+                    .eq('username', currentUser)
+                    .maybeSingle();
+
+                if (!error && data && data.mac_address) {
+                    const changed = data.mac_address !== currentMac;
+                    setActiveMac(data.mac_address);
+                    if (changed) {
+                        fetchLogs();
+                        fetchSchedules();
+                        showToast(currentLang === 'th' ? "อัปเดต MAC บอร์ดใหม่อัตโนมัติ: " + currentMac : "Updated MAC: " + currentMac, "🔄");
+                    } else if (notify) {
+                        showToast(currentLang === 'th' ? "MAC Address เป็นปัจจุบันแล้ว" : "MAC Address is up to date", "✅");
+                    }
+                }
+            } catch (err) {
+                console.error("Sync MAC error:", err);
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const savedMac = localStorage.getItem("hsis_logged_mac");
+            const savedUser = localStorage.getItem("hsis_logged_user");
             
-            setTimeout(() => {
+            setTimeout(async () => {
                 const loader = document.getElementById("loading-screen");
                 loader.style.opacity = '0';
                 setTimeout(() => loader.classList.add("hidden"), 700);
                 
-                if (savedMac) {
-                    currentMac = savedMac;
+                if (savedMac || savedUser) {
+                    currentUser = savedUser || "";
+                    if (savedMac) setActiveMac(savedMac);
                     document.getElementById("login-container").classList.add("hidden");
                     document.getElementById("dashboard-container").classList.remove("hidden");
-                    document.getElementById("device-mac-label").innerText = "Device MAC: " + currentMac;
+                    await syncLatestMac(false);
                     initMQTT();
                     fetchLogs();
                     fetchSchedules(); 
@@ -317,12 +367,12 @@
                     return;
                 }
 
-                currentMac = data.mac_address; 
-                localStorage.setItem("hsis_logged_mac", currentMac);
+                currentUser = data.username;
+                localStorage.setItem("hsis_logged_user", currentUser);
+                setActiveMac(data.mac_address);
 
                 document.getElementById("login-container").classList.add("hidden");
                 document.getElementById("dashboard-container").classList.remove("hidden");
-                document.getElementById("device-mac-label").innerText = "Device MAC: " + currentMac;
                 
                 initMQTT();
                 fetchLogs();
@@ -338,7 +388,9 @@
 
         function handleLogout() {
             localStorage.removeItem("hsis_logged_mac");
+            localStorage.removeItem("hsis_logged_user");
             currentMac = "";
+            currentUser = "";
             if (client && client.isConnected()) {
                 client.disconnect();
             }
@@ -362,6 +414,7 @@
                     document.getElementById("connection-status").innerText = t.mqttConn;
                     document.getElementById("status-dot").className = "w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.8)]";
                     client.subscribe("hsis/status");
+                    client.subscribe("hsis/register");
                 },
                 onFailure: (res) => {
                     document.getElementById("connection-status").innerText = t.mqttFail + res.errorMessage;
@@ -508,6 +561,22 @@
         }
 
         function onMessageArrived(message) {
+            if (message.destinationName === "hsis/register") {
+                try {
+                    const reg = JSON.parse(message.payloadString);
+                    if (reg.mac_address && (!currentUser || reg.username === currentUser)) {
+                        if (reg.mac_address !== currentMac) {
+                            setActiveMac(reg.mac_address);
+                            fetchSchedules();
+                            fetchLogs();
+                            showToast(currentLang === 'th' ? "พบบอร์ดใหม่อัตโนมัติ: " + reg.mac_address : "Auto-detected board: " + reg.mac_address, "📡");
+                        }
+                    }
+                } catch (e) {
+                    console.error("Register payload parse error:", e);
+                }
+                return;
+            }
             fetchLogs();
         }
     </script>
