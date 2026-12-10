@@ -657,8 +657,12 @@
                 return;
             }
 
-            if (topic === "hsis/status" && currentMac && payload.includes(currentMac) && payload.includes("Online")) {
-                updateDeviceOnlineUI("online");
+            if (topic === "hsis/status") {
+                if (currentMac && payload.includes(currentMac) && payload.includes("Online")) {
+                    updateDeviceOnlineUI("online");
+                } else if (payload.startsWith("SWEEP ")) {
+                    showToast("ESP32: " + payload, "🔧");
+                }
             }
 
             fetchLogs();
