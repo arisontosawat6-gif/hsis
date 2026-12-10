@@ -125,6 +125,10 @@
                     <span>⚡</span> <span>เริ่มทำงานอัตโนมัติ</span>
                 </button>
             </div>
+            <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+                <span class="text-slate-400 shrink-0">ตอบกลับจาก ESP32:</span>
+                <span id="esp-last-status" class="font-mono text-sky-300 truncate">รอคำสั่ง...</span>
+            </div>
         </div>
 
         <!-- Schedule Panel -->
@@ -658,10 +662,12 @@
             }
 
             if (topic === "hsis/status") {
+                const statusEl = document.getElementById("esp-last-status");
+                if (statusEl) {
+                    statusEl.innerText = new Date().toLocaleTimeString() + " — " + payload;
+                }
                 if (currentMac && payload.includes(currentMac) && payload.includes("Online")) {
                     updateDeviceOnlineUI("online");
-                } else if (payload.startsWith("SWEEP ")) {
-                    showToast("ESP32: " + payload, "🔧");
                 }
             }
 
